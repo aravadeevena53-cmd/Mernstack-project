@@ -1,0 +1,88 @@
+body{
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(to right,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:15px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:80vh;
+}
+
+.card{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px;
+}
+
+button{
+    padding:10px 20px;
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#00000080;
+    padding:15px;
+    text-align:center;
+}
+
+.navbar a{
+    color:white;
+    margin:15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.navbar a:hover{
+    color:#00c6ff;
+}
+
+/* TABLE */
+table{
+    width:80%;
+    margin:20px auto;
+    border-collapse:collapse;
+    background:white;
+    color:black;
+}
+
+th,td{
+    padding:10px;
+    border:1px solid black;
+    text-align:center;
+}
+
+/* SEARCH */
+#search{
+    display:block;
+    margin:20px auto;
+    padding:10px;
+    width:50%;
+}

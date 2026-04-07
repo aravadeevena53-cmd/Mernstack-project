@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Students</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>Students</header>
+
+<div class="navbar">
+  <a href="dashboard.html">Home</a>
+  <a href="add-student.html">Add Student</a>
+  <a href="students.html">Students</a>
+  <a href="companies.html">Companies</a>
+</div>
+
+<input type="text" id="search" placeholder="Search by name..." onkeyup="searchStudent()">
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Roll</th>
+<th>CGPA</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="list"></tbody>
+</table>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+function show(){
+ let list=document.getElementById("list");
+ list.innerHTML="";
+
+ students.forEach((s,index)=>{
+  list.innerHTML+=`
+  <tr>
+  <td>${s.name}</td>
+  <td>${s.roll}</td>
+  <td>${s.cgpa}</td>
+  <td>
+  <button onclick="editStudent(${index})">Edit</button>
+  <button onclick="deleteStudent(${index})">Delete</button>
+  </td>
+  </tr>`;
+ });
+}
+
+function deleteStudent(i){
+ students.splice(i,1);
+ localStorage.setItem("students",JSON.stringify(students));
+ show();
+}
+
+function editStudent(i){
+ let newName=prompt("Enter name",students[i].name);
+ let newCgpa=prompt("Enter CGPA",students[i].cgpa);
+
+ if(newName && newCgpa){
+  students[i].name=newName;
+  students[i].cgpa=newCgpa;
+  localStorage.setItem("students",JSON.stringify(students));
+  show();
+ }
+}
+
+function searchStudent(){
+ let input=document.getElementById("search").value.toLowerCase();
+ let rows=document.querySelectorAll("tbody tr");
+
+ rows.forEach(r=>{
+  let name=r.children[0].innerText.toLowerCase();
+  r.style.display=name.includes(input)?"":"none";
+ });
+}
+
+show();
+</script>
+
+</body>
+</html>

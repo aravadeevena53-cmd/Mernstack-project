@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>Campus Drive Portal</header>
+
+<div class="container">
+<div class="card">
+<h2>Login</h2>
+
+<form onsubmit="login(event)">
+<input type="text" id="user" placeholder="Username" required><br>
+<input type="password" id="pass" placeholder="Password" required><br>
+<button>Login</button>
+</form>
+
+</div>
+</div>
+
+<script>
+function login(e){
+ e.preventDefault();
+
+ let u = document.getElementById("user").value.trim();
+ let p = document.getElementById("pass").value.trim();
+
+ if(u==="admin" && p==="Arava@123"){
+   window.location="dashboard.html";
+ }else{
+   alert("Invalid Login");
+ }
+}
+</script>
+
+</body>
+</html>

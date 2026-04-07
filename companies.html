@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Companies</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>Companies</header>
+
+<div class="container">
+<div class="card">
+
+<form onsubmit="addCompany(event)">
+<input type="text" id="cname" placeholder="Company Name">
+<input type="number" id="min" placeholder="Min CGPA">
+<button>Add</button>
+</form>
+
+<div id="output"></div>
+
+</div>
+</div>
+
+<script>
+let companies=JSON.parse(localStorage.getItem("companies"))||[];
+
+function show(){
+ let students=JSON.parse(localStorage.getItem("students"))||[];
+ let out=document.getElementById("output");
+ out.innerHTML="";
+
+ companies.forEach(c=>{
+   let eligible=students.filter(s=>s.cgpa>=c.min);
+   out.innerHTML+=`<h3>${c.name}</h3>
+   <p>${eligible.map(s=>s.name).join(", ")}</p>`;
+ });
+}
+
+function addCompany(e){
+ e.preventDefault();
+ let c={
+   name:cname.value,
+   min:min.value
+ };
+ companies.push(c);
+ localStorage.setItem("companies",JSON.stringify(companies));
+ show();
+}
+
+show();
+</script>
+
+</body>
+</html>
